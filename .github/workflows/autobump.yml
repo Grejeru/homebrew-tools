@@ -19,7 +19,18 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Requires repo setting "Allow GitHub Actions to create and approve
+          # pull requests" (can_approve_pull_request_reviews=true); without it
+          # the PR call gets 403, which brew reports as "insufficient scope".
           tap="$(echo "$GITHUB_REPOSITORY" | sed 's#homebrew-##')"
+          failed=()
           for f in $(brew tap-info --json "$tap" | jq -r '.[0].formula_names[]'); do
-            brew bump --no-fork --open-pr "$f" || true
+            if ! brew bump --no-fork --open-pr "$f"; then
+              echo "::error title=bump failed::$f"
+              failed+=("$f")
+            fi
           done
+          if (( ${#failed[@]} )); then
+            echo "Failed formulae: ${failed[*]}"
+            exit 1
+          fi
