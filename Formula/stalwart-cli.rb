@@ -1,8 +1,8 @@
 class StalwartCli < Formula
   desc "Command-line interface for the Stalwart mail server"
   homepage "https://github.com/stalwartlabs/cli"
-  url "https://github.com/stalwartlabs/cli/releases/download/v1.0.12/stalwart-cli-aarch64-apple-darwin.tar.xz"
-  sha256 "4c3e2fcbcde593814739426dad369a84eaa82140daf751245a25c2761a5224cf"
+  url "https://github.com/stalwartlabs/cli/releases/download/v2.0.1/stalwart-cli-aarch64-apple-darwin.tar.xz"
+  sha256 "530ba63f6e9532ae5753915bf6e8d2aff596871da3b50ba22560c1f77fdfb78d"
   license any_of: ["AGPL-3.0-only", :cannot_represent]
 
   livecheck do
