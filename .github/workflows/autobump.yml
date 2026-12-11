@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
+      - uses: Homebrew/actions/git-user-config@main
       - name: Tap this repo
         run: |
           brew tap "$GITHUB_REPOSITORY" "https://github.com/$GITHUB_REPOSITORY"
