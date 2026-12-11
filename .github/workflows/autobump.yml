@@ -10,11 +10,14 @@ permissions:
 
 jobs:
   bump:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
       - name: Tap this repo
-        run: brew tap "$GITHUB_REPOSITORY" "https://github.com/$GITHUB_REPOSITORY"
+        run: |
+          brew tap "$GITHUB_REPOSITORY" "https://github.com/$GITHUB_REPOSITORY"
+          # Recent Homebrew refuses to load formulae from untrusted taps.
+          brew trust "$(echo "$GITHUB_REPOSITORY" | sed 's#homebrew-##')"
       - name: Open bump PRs
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
